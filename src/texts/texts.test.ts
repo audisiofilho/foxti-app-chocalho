@@ -38,9 +38,10 @@ describe('datas por extenso', () => {
     expect(relativeDay(day('2027-01-07'), today)).toBe('em 9 dias');
   });
 
-  it('só diz o ano quando não é o de hoje', () => {
-    expect(dateWithin(day('2026-03-02'), today)).toBe('2 de março');
-    expect(dateWithin(day('2027-03-02'), today)).toBe('2 de março de 2027');
+  it('só diz o ano quando o dia pode confundir', () => {
+    expect(dateWithin(day('2027-05-12'), today)).toBe('12 de maio');
+    expect(dateWithin(day('2026-03-24'), today)).toBe('24 de março');
+    expect(dateWithin(day('2026-01-20'), today)).toBe('20 de janeiro de 2026');
   });
 
   it('conta a idade em dias, meses ou anos', () => {

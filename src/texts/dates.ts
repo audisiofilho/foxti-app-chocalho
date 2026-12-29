@@ -30,6 +30,7 @@ const MONTHS = [
 ] as const;
 const DAYS_PER_WEEK = 7;
 const MONTHS_PER_YEAR = 12;
+const DAYS_WITHOUT_YEAR = 300;
 /** Bezerra nova se conta em dias. Depois, em meses. */
 const LONGEST_AGE_IN_DAYS = 60;
 /** Novilha ainda se conta em ano e meses. Vaca, só em anos. */
@@ -72,9 +73,10 @@ export function numericDate(date: CivilDate): string {
   return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
 }
 
-/** Sem o ano quando é o ano de hoje: o caderno fala quase sempre do agora. */
+/** O ano só aparece quando faz falta: "12 de maio" está claro em dezembro, mas não dois anos depois. */
 export function dateWithin(date: CivilDate, today: CivilDate): string {
-  return partsOf(date).year === partsOf(today).year ? dayAndMonth(date) : fullDate(date);
+  const isClear = Math.abs(daysBetween(date, today)) < DAYS_WITHOUT_YEAR;
+  return isClear ? dayAndMonth(date) : fullDate(date);
 }
 
 /** "hoje", "ontem", "no sábado", "há 12 dias", "em 9 dias". */
