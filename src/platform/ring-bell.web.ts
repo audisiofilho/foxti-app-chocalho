@@ -4,8 +4,6 @@ import { Asset } from 'expo-asset';
 
 import bellSound from '@/assets/sounds/chocalho.wav';
 
-export const canRingBell = true;
-
 let audio: HTMLAudioElement | null = null;
 
 /** Toca o mesmo som que o aviso do celular usa. */

@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ReminderScheduler } from '@/features/reminders/reminder-scheduler';
 import { WelcomeScreen } from '@/features/welcome/welcome-screen';
 import { HerdBookProvider, notebookKeeper, useKeeperState } from '@/herd-book/herd-book';
 import type { KeeperState } from '@/herd-book/notebook-keeper';
@@ -53,6 +54,7 @@ function Content({ state, children }: { state: KeeperState; children: ReactNode 
           <OverlayHost>
             <NoticeProvider>
               {state.hasSaveFailed && <SaveFailure />}
+              <ReminderScheduler />
               {children}
             </NoticeProvider>
           </OverlayHost>
