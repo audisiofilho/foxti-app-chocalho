@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Chocalho",
+    "slug": "foxti-app-chocalho",
+    "version": "1.0.0",
+    "scheme": "chocalho",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["android", "web"],
+    "android": {
+      "package": "br.com.foxti.chocalho",
+      "versionCode": 1
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [["expo-router", { "sitemap": false }]],
+    "experiments": {
+      "baseUrl": "/foxti-app-chocalho",
+      "reactCompiler": true
+    }
+  }
+}

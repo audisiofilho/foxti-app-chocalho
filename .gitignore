@@ -1,0 +1,31 @@
+# Dependências
+node_modules/
+
+# Gerado pelo Expo
+.expo/
+dist/
+expo-env.d.ts
+/android
+/ios
+.kotlin/
+
+# Testes no navegador
+/test-results/
+/playwright-report/
+
+# Chaves e segredos: nunca entram aqui
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+.env*
+
+# Instalador e sobras do sistema
+*.apk
+*.aab
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
