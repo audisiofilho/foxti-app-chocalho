@@ -107,7 +107,7 @@ export function CowStep(props: CowStepProps) {
               style={[
                 styles.liters,
                 { color: ink, fontSize: valueSize, lineHeight: valueSize * 1.04 },
-                entry === '' && styles.ghost,
+                entry === '' && !isDiscard && styles.ghost,
               ]}
             >
               {entry === '' ? '0,0' : entry}
@@ -189,7 +189,7 @@ const useStyles = themedStyles(({ colors }) => ({
   },
   measure: { flexDirection: 'row', alignItems: 'baseline', gap: space.m },
   liters: { fontFamily: fonts.bold },
-  ghost: { opacity: 0.18 },
+  ghost: { color: colors.outline },
   bottom: { gap: space.m, paddingTop: space.m, paddingHorizontal: space.xl },
   actions: { flexDirection: 'row', gap: space.s },
   next: { flex: 1 },

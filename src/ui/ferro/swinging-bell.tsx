@@ -48,7 +48,7 @@ export function SwingingBell({ size, count = null, color }: SwingingBellProps) {
   return (
     <Pressable
       role="button"
-      aria-label="Tocar o chocalho"
+      aria-label={hasSomethingToDo ? `${count} para fazer. Tocar o chocalho` : 'Tocar o chocalho'}
       onPress={() => {
         ringBell();
         startSwinging();
