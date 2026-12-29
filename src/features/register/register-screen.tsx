@@ -2,6 +2,7 @@
 
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { readCycle } from '@/domain/cycle/cycle';
 import { HERD_EVENT_TYPES } from '@/domain/herd/herd-event';
@@ -14,11 +15,13 @@ import { EVENT_VERBS, animalLabel } from '@/texts/herd-words';
 import { countOf } from '@/texts/quantities';
 import { Screen, useGoBack } from '@/ui/components/screen';
 import { useNotice } from '@/ui/overlay/notice';
+import { space } from '@/ui/theme/scale';
 
 import { AnimalPicker } from './animal-picker';
 import { CorrectionScreen } from './correction-screen';
 import { DetailsStep } from './details-step';
 import { EventPicker } from './event-picker';
+import { WhoRow } from './who-row';
 
 interface RegisterParams extends Record<string, string | undefined> {
   acontecimento?: string;
@@ -52,10 +55,10 @@ function NewRegistration({ acontecimento, animal }: RegisterParams) {
   if (type === null) {
     const [known] = members;
     return (
-      <Screen
-        title={known ? `O que houve com ${animalLabel(known.history.animal)}?` : 'O que aconteceu?'}
-        onBack={goBack}
-      >
+      <Screen title="O que aconteceu?" onBack={goBack}>
+        <View style={styles.known}>
+          <WhoRow members={members} />
+        </View>
         <EventPicker
           canAddAnimal={known === undefined}
           isPossible={(candidate) =>
@@ -99,3 +102,5 @@ function NewRegistration({ acontecimento, animal }: RegisterParams) {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ known: { marginBottom: space.l } });

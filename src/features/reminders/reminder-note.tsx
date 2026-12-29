@@ -1,7 +1,8 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 
+import { INSTALLER_ADDRESS } from '@/features/about/addresses';
 import { useHerdBook } from '@/herd-book/herd-book';
 import { hasSystemReminders } from '@/platform/reminders';
 import { ringBell } from '@/platform/ring-bell';
@@ -47,6 +48,12 @@ function BrowserNote() {
         som.
       </Text>
       <Button label="Ouvir o chocalho" icon="sound" tone="outline" onPress={ringBell} />
+      <Button
+        label="Baixar para Android"
+        icon="download"
+        tone="quiet"
+        onPress={() => void Linking.openURL(INSTALLER_ADDRESS)}
+      />
     </View>
   );
 }

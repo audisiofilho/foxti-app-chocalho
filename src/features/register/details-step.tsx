@@ -11,12 +11,9 @@ import { useHerdBook } from '@/herd-book/herd-book';
 import { dateWithin, relativeDay } from '@/texts/dates';
 import { animalLabel } from '@/texts/herd-words';
 import { issueText, missingAnswerText } from '@/texts/issue-texts';
-import { countOf } from '@/texts/quantities';
 import { taskName } from '@/texts/task-texts';
-import { AnimalPortrait } from '@/ui/portrait/animal-portrait';
 import { Button } from '@/ui/components/button';
 import { DateField } from '@/ui/components/date-field';
-import { EarTag } from '@/ui/components/ear-tag';
 import { Text } from '@/ui/components/text';
 import { Ferro } from '@/ui/ferro/ferro';
 import { radius, space } from '@/ui/theme/scale';
@@ -24,6 +21,7 @@ import { themedStyles, useTheme } from '@/ui/theme/theme';
 
 import { EventFields } from './event-fields';
 import { useRegistration } from './use-registration';
+import { WhoRow } from './who-row';
 
 const TASKS_SHOWN = 4;
 
@@ -81,25 +79,6 @@ function buttonLabel(isCorrection: boolean, isUnusual: boolean): string {
   return isUnusual ? 'Está certo, registrar' : 'Registrar';
 }
 
-function WhoRow({ members }: { members: readonly HerdMember[] }) {
-  const styles = useStyles();
-  const [first] = members;
-  if (!first) return null;
-  const { animal } = first.history;
-  if (members.length > 1) {
-    return <Text variant="item">{countOf(members.length, 'animal', 'animais')}</Text>;
-  }
-  return (
-    <View style={styles.who}>
-      <AnimalPortrait animal={animal} />
-      <Text variant="title" style={styles.name}>
-        {animalLabel(animal)}
-      </Text>
-      <EarTag tag={animal.tag} />
-    </View>
-  );
-}
-
 function Warning({ text }: { text: string }) {
   const { colors } = useTheme();
   const styles = useStyles();
@@ -139,7 +118,6 @@ function NewTasks({ tasks }: { tasks: readonly Task[] }) {
 
 const useStyles = themedStyles(({ colors }) => ({
   step: { gap: space.xxl },
-  who: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   name: { flex: 1 },
   warning: {
     flexDirection: 'row',

@@ -20,6 +20,7 @@ const STYLE = `
   table { width: 100%; border-collapse: collapse; font-size: 9pt; }
   thead { display: table-header-group; }
   th { padding: 1.4mm 1.6mm; background: #EEF1F8; text-align: left; }
+  th.number { text-align: right; }
   td { padding: 1.3mm 1.6mm; border-bottom: 0.2mm solid #C9D0E2; }
   tr { break-inside: avoid; }
   .number { text-align: right; }
@@ -57,9 +58,15 @@ function renderBrand(brand: FarmBrand): string {
 
 function renderTable({ columns, emptyText, rows, title }: ReportTable): string {
   if (rows.length === 0) return `<h2>${escapeHtml(title)}</h2><p>${escapeHtml(emptyText)}</p>`;
-  const head = columns.map((column) => `<th>${escapeHtml(column)}</th>`).join('');
+  const head = columns.map((column, index) => renderHeading(column, index, rows)).join('');
   const body = rows.map((row) => `<tr>${row.map(renderCell).join('')}</tr>`).join('');
   return `<h2>${escapeHtml(title)}</h2><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+/** Título de coluna de número fica do lado dos números. */
+function renderHeading(column: string, index: number, rows: ReportTable['rows']): string {
+  const isNumeric = rows.some((row) => typeof row[index] === 'number');
+  return `<th${isNumeric ? ' class="number"' : ''}>${escapeHtml(column)}</th>`;
 }
 
 function renderCell(cell: ReportCell): string {

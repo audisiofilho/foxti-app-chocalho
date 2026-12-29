@@ -7,7 +7,7 @@ import { Text } from '@/ui/components/text';
 import type { TextTone } from '@/ui/components/text';
 import { space, touchSize } from '@/ui/theme/scale';
 
-const FOXTI_SITE = 'https://foxtisolucoes.vercel.app';
+import { FOXTI_SITE } from './addresses';
 
 /** Diz quem fez e que a fazenda é inventada. A marca da FoxTI só aparece aqui. */
 export function ProjectFooter({ tone = 'soft' }: { tone?: TextTone }) {

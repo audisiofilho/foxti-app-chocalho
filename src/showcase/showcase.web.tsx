@@ -2,14 +2,13 @@
 
 import type { ReactNode } from 'react';
 
+import { FOXTI_SITE, INSTALLER_ADDRESS } from '@/features/about/addresses';
 import { FERRO_FRAME, ferroShapes } from '@/ui/ferro/ferro-shapes';
 import type { FerroName } from '@/ui/ferro/ferro-shapes';
 
 import styles from './showcase.module.css';
 
 const BASE_PATH = process.env.EXPO_BASE_URL ?? '';
-const INSTALLER = 'https://github.com/audisiofilho/foxti-app-chocalho/releases/latest';
-const FOXTI_SITE = 'https://foxtisolucoes.vercel.app';
 
 /** A parede de ferros atrás do aparelho, como porta de casa de ferreiro. */
 const WALL: readonly FerroName[] = [
@@ -64,7 +63,7 @@ export function Showcase({ children }: { children: ReactNode }) {
             <p className={styles.text}>
               Aponte a câmera e use no seu celular, ou mexa aqui mesmo no aparelho ao lado.
             </p>
-            <a className={styles.installer} href={INSTALLER}>
+            <a className={styles.installer} href={INSTALLER_ADDRESS}>
               <FerroMark name="download" size={24} />
               Baixar para Android
             </a>

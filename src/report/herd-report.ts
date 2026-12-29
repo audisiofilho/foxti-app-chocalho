@@ -1,6 +1,7 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import type { Task } from '@/domain/agenda/task';
+import { groupTasks } from '@/domain/agenda/task-group';
 import { addDays } from '@/domain/civil-date';
 import type { CivilDate } from '@/domain/civil-date';
 import { isMilking } from '@/domain/cycle/cycle';
@@ -127,9 +128,13 @@ function agendaTable({ members, tasks }: HerdOverview, today: CivilDate): Report
   return {
     title: `Para fazer nos próximos ${DAYS_AHEAD} dias`,
     columns: ['Dia', 'Animal', 'O que fazer'],
-    rows: tasks
-      .filter(({ startsOn }) => startsOn <= horizon)
-      .map((task) => [taskDay(task, today), nameIn(members, task.animalId), taskName(task)]),
+    rows: groupTasks(tasks.filter(({ startsOn }) => startsOn <= horizon)).map(
+      ({ first, tasks: grouped }) => [
+        taskDay(first, today),
+        grouped.length > 1 ? `${grouped.length} animais` : nameIn(members, first.animalId),
+        taskName(first),
+      ],
+    ),
     emptyText: 'Nada marcado.',
   };
 }

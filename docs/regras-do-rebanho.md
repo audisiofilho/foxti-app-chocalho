@@ -73,6 +73,14 @@ Como o aplicativo aplica:
 A [Embrapa][bezerras] fala em desaleitamento de 42 a 56 dias quando a bezerra já come concentrado, com 60
 a 70 kg aos 60 dias. O padrão é 60 dias, que o produtor muda.
 
+## Roda do ano
+
+- **Quem dá leite em cada mês:** a prenhe e a coberta secam no prazo da secagem, voltam no parto previsto
+  e dão leite por 305 dias, a lactação de cerca de 10 meses da [cartilha da Embrapa][reproducao]. A vazia
+  dá leite até completar 305 dias do último parto, porque sem cobertura não há parto para contar.
+- **Falta de leite:** escolha do aplicativo. É o primeiro mês com menos de 75% das vacas que dão leite
+  hoje.
+
 ## Queda de leite
 
 Regra do aplicativo, sem fonte externa: o leite de cada vaca é comparado com a média das últimas cinco

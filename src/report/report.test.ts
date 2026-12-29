@@ -41,6 +41,13 @@ describe('relatório para o veterinário', () => {
     ]);
   });
 
+  it('junta a vacina do rebanho em uma linha só', () => {
+    const rows = tableCalled('Para fazer nos próximos 30 dias')?.rows ?? [];
+    expect(rows.filter((row) => row[2] === 'Repetir a vacina Raiva')).toEqual([
+      ['03/01/2027', '19 animais', 'Repetir a vacina Raiva'],
+    ]);
+  });
+
   it('avisa que o rebanho é de exemplo', () => {
     expect(renderReportHtml(report)).toContain('dados inventados');
     const real = { ...notebook, settings: { ...notebook.settings, isSample: false } };
