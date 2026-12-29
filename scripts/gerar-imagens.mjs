@@ -1,6 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-// Desenha ícones, abertura e imagem de compartilhamento a partir do ferro do chocalho.
+// Desenha ícones, abertura, imagem de compartilhamento e QR Code a partir do ferro do chocalho.
 // Precisa do Chrome ou do navegador do Playwright: npx playwright install chromium
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -8,10 +8,13 @@ import { fileURLToPath } from 'node:url';
 
 import { chromium } from '@playwright/test';
 import ts from 'typescript';
+import { renderSVG } from 'uqr';
 
 const SUN = '#FFC814';
 const EMBER = '#FFCB3D';
 const IRON = '#121B3A';
+
+const DEMO_ADDRESS = 'https://audisiofilho.github.io/foxti-app-chocalho/';
 
 const root = new URL('../', import.meta.url);
 const { ferroShapes, FERRO_FRAME } = await importTypeScript('src/ui/ferro/ferro-shapes.ts');
@@ -133,4 +136,7 @@ await browser.close();
 
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${SUN}"/><g transform="translate(8 7)" fill="none" stroke="${IRON}" stroke-width="4.2" stroke-linejoin="round">${ferroShapes.bell.map((path) => `<path d="${path}"/>`).join('')}</g></svg>\n`;
 await writeFile(new URL('public/favicon.svg', root), favicon);
-console.log(`${IMAGES.length + 1} imagens desenhadas.`);
+const qrCode = renderSVG(DEMO_ADDRESS, { blackColor: IRON, whiteColor: '#FFFFFF', border: 2 });
+await writeFile(new URL('public/qr.svg', root), `${qrCode}\n`);
+
+console.log(`${IMAGES.length + 2} imagens desenhadas.`);

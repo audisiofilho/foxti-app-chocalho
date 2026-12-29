@@ -1,16 +1,27 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { copyFile, readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const BANNER = '/*! © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */\n';
 
+const NOT_FOUND_TITLE = 'Página não encontrada | Chocalho';
+
 const outputDirectory = fileURLToPath(new URL('../dist', import.meta.url));
 
-// O GitHub Pages mostra o 404.html quando não acha o endereço pedido.
+// O GitHub Pages mostra o 404.html quando não acha o endereço pedido. O Expo gera essa página com
+// outro nome e sem título.
 async function createNotFoundPage() {
-  await copyFile(join(outputDirectory, '+not-found.html'), join(outputDirectory, '404.html'));
+  const page = await readFile(join(outputDirectory, '+not-found.html'), 'utf8');
+  const titled = page.replace('<head>', `<head><title>${NOT_FOUND_TITLE}</title>`);
+  await writeFile(join(outputDirectory, '404.html'), titled);
+}
+
+// O Expo também grava as abas em uma pasta com o nome do grupo, que ninguém acessa.
+async function removeUnusedPages() {
+  const unused = (await readdir(outputDirectory)).filter((name) => /^[(+]/.test(name));
+  for (const name of unused) await rm(join(outputDirectory, name), { recursive: true });
 }
 
 // Sem este arquivo, o GitHub Pages ignora a pasta _expo, por causa do sublinhado no nome.
@@ -31,6 +42,7 @@ async function signPublishedCode() {
 }
 
 await createNotFoundPage();
+await removeUnusedPages();
 await disableJekyll();
 const signedFiles = await signPublishedCode();
 console.log(`Demonstração pronta em dist/ (${signedFiles} arquivos de código com o aviso).`);

@@ -10,6 +10,7 @@ import signikaRegular from '@/assets/fonts/Signika-Regular.ttf';
 import signikaSemiBold from '@/assets/fonts/Signika-SemiBold.ttf';
 import { AppShell } from '@/features/shell/app-shell';
 import { notebookKeeper } from '@/herd-book/herd-book';
+import { Showcase } from '@/showcase/showcase';
 import { fonts } from '@/ui/theme/scale';
 
 void SplashScreen.preventAutoHideAsync();
@@ -27,8 +28,10 @@ export default function RootLayout() {
     if (areFontsReady) SplashScreen.hide();
   }, [areFontsReady]);
   return (
-    <AppShell isReady={areFontsReady}>
-      <Stack screenOptions={{ headerShown: false }} />
-    </AppShell>
+    <Showcase>
+      <AppShell isReady={areFontsReady}>
+        <Stack screenOptions={{ headerShown: false }} />
+      </AppShell>
+    </Showcase>
   );
 }
