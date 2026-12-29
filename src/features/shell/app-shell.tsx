@@ -8,6 +8,7 @@ import { ReminderScheduler } from '@/features/reminders/reminder-scheduler';
 import { WelcomeScreen } from '@/features/welcome/welcome-screen';
 import { HerdBookProvider, notebookKeeper, useKeeperState } from '@/herd-book/herd-book';
 import type { KeeperState } from '@/herd-book/notebook-keeper';
+import { KeyboardSpace } from '@/platform/keyboard-space';
 import { NoticeProvider } from '@/ui/overlay/notice';
 import { OverlayHost } from '@/ui/overlay/overlay';
 import { FrameSizeProvider } from '@/ui/theme/frame-size';
@@ -24,7 +25,11 @@ export function AppShell({ isReady, children }: { isReady: boolean; children: Re
   return (
     <SafeAreaProvider>
       <ThemeProvider preference={preference}>
-        <Frame>{isReady ? <Content state={state}>{children}</Content> : <Splash />}</Frame>
+        <Frame>
+          <KeyboardSpace>
+            {isReady ? <Content state={state}>{children}</Content> : <Splash />}
+          </KeyboardSpace>
+        </Frame>
       </ThemeProvider>
     </SafeAreaProvider>
   );

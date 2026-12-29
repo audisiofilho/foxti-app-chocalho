@@ -1,6 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { Text as NativeText } from 'react-native';
+import { StyleSheet, Text as NativeText } from 'react-native';
 import type { TextProps as NativeTextProps } from 'react-native';
 
 import { textVariants } from '../theme/scale';
@@ -38,7 +38,10 @@ export function Text({ variant = 'body', tone = 'ink', headingLevel, style, ...p
       maxFontSizeMultiplier={LARGEST_FONT_SCALE}
       {...heading}
       {...props}
-      style={[textVariants[variant], { color: colors[TONE_COLORS[tone]] as string }, style]}
+      style={[styles.tight, textVariants[variant], { color: colors[TONE_COLORS[tone]] }, style]}
     />
   );
 }
+
+// O Android põe folga em cima e embaixo da letra. Sem ela, número grande fica no meio como no navegador.
+const styles = StyleSheet.create({ tight: { includeFontPadding: false } });

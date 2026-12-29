@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useBackButton } from '@/platform/use-back-button';
+
 import { CONTENT_MAX_WIDTH, TAB_BAR_HEIGHT, space } from '../theme/scale';
 import { themedStyles } from '../theme/theme';
 import { IconButton } from './icon-button';
@@ -25,6 +27,7 @@ export function Screen({ title, action, onBack, footer, children }: ScreenProps)
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const goBack = useGoBack();
+  useBackButton(onBack);
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.header}>
