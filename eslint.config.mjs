@@ -55,6 +55,11 @@ export default tseslint.config(
     },
   },
   {
+    // Só dados e desenhos: dividir em pedaços não ajuda quem lê.
+    files: ['src/sample/sample-cows.ts'],
+    rules: { 'max-lines': 'off' },
+  },
+  {
     files: ['scripts/**/*.mjs', '*.mjs', '*.config.{ts,mts}'],
     languageOptions: { globals: globals.node },
     rules: { 'no-console': 'off' },
