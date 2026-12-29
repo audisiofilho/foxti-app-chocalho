@@ -60,6 +60,12 @@ export default tseslint.config(
     rules: { 'max-lines': 'off' },
   },
   {
+    // O Expo carrega o plugin com require.
+    files: ['plugins/**/*.js'],
+    languageOptions: { globals: globals.node, sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     files: ['scripts/**/*.mjs', '*.mjs', '*.config.{ts,mts}'],
     languageOptions: { globals: globals.node },
     rules: { 'no-console': 'off' },

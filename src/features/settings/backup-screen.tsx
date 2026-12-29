@@ -59,8 +59,8 @@ export function BackupScreen() {
     <Screen title="Cópia de segurança">
       <View style={styles.fields}>
         <Text>
-          O caderno mora só neste aparelho. Se o celular quebrar ou sumir, é a cópia que traz tudo
-          de volta. Mande para o seu WhatsApp ou e-mail uma vez por mês.
+          O caderno mora neste aparelho. Se o celular quebrar ou sumir, é a cópia que traz tudo de
+          volta. Mande para o seu WhatsApp ou e-mail uma vez por mês.
         </Text>
         <Button label="Guardar uma cópia" icon="share" size="corral" onPress={() => void save()} />
         <Button
