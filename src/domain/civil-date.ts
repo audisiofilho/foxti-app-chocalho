@@ -96,7 +96,7 @@ export function firstDayOf(month: CivilMonth): CivilDate {
   return parseCivilDate(`${month}-01`);
 }
 
-export function lastDayOf(month: CivilMonth): CivilDate {
+function lastDayOf(month: CivilMonth): CivilDate {
   return addDays(addMonths(firstDayOf(month), 1), -1);
 }
 

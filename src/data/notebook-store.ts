@@ -14,10 +14,3 @@ export interface NotebookStore {
   replace(notebook: HerdNotebook): Promise<void>;
   erase(): Promise<void>;
 }
-
-export class NotebookStoreError extends Error {
-  constructor(cause: unknown) {
-    super('Não foi possível guardar no aparelho.', { cause });
-    this.name = 'NotebookStoreError';
-  }
-}

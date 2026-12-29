@@ -51,7 +51,7 @@ export function reproductionNumbers(
   };
 }
 
-export function lastCalvingInterval(calvings: readonly CivilDate[]): number | null {
+function lastCalvingInterval(calvings: readonly CivilDate[]): number | null {
   const [previous, last] = calvings.slice(-2);
   return previous !== undefined && last !== undefined ? daysBetween(previous, last) : null;
 }

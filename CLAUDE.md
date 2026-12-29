@@ -9,7 +9,8 @@ navegador. Projeto de demonstração da FoxTI: a fazenda e os números são inve
 - `npm run check`: tudo o que precisa passar antes de um commit
 - `npm run test:navegador`: fluxos no Chrome (rode `npm run build` antes)
 - `npm run format` e `npm run avisos`: formatação e aviso de direitos autorais
-- `node scripts/gerar-imagens.mjs`: ícones, abertura e compartilhamento, a partir do ferro do chocalho
+- `npm run imagens`: ícones, abertura e compartilhamento, a partir do ferro do chocalho
+- `npm run som`: o som do chocalho, sintetizado por código
 - Instalador do Android: `docs/gerar-o-instalador.md`
 
 ## Regras de arquitetura

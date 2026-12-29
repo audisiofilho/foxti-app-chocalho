@@ -25,6 +25,8 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:conferir": "prettier --check .",
+    "imagens": "node scripts/gerar-imagens.mjs",
+    "som": "node scripts/som-do-chocalho.mjs",
     "avisos": "node scripts/avisos.mjs",
     "avisos:conferir": "node scripts/avisos.mjs --conferir",
     "check": "npm run avisos:conferir && npm run format:conferir && npm run lint && npm run typecheck && npm test && npm run build"

@@ -36,7 +36,7 @@ const LONGEST_AGE_IN_DAYS = 60;
 /** Novilha ainda se conta em ano e meses. Vaca, só em anos. */
 const LONGEST_AGE_WITH_MONTHS = 36;
 
-export function weekdayName(date: CivilDate): string {
+function weekdayName(date: CivilDate): string {
   return WEEKDAYS[dayOfWeek(date)] ?? '';
 }
 

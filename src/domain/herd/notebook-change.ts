@@ -60,7 +60,7 @@ export function revertOf(notebook: HerdNotebook, change: NotebookChange): Notebo
   };
 }
 
-export function milkingKeyOf({ date, turn }: Milking): string {
+function milkingKeyOf({ date, turn }: Milking): string {
   return `${date}:${turn}`;
 }
 
