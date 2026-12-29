@@ -9,15 +9,14 @@ import { notebookKeeper, useHerdBook } from '@/herd-book/herd-book';
 import { Button } from '@/ui/components/button';
 import { Screen, useGoBack } from '@/ui/components/screen';
 import { Text } from '@/ui/components/text';
-import { FarmBrandMark } from '@/ui/ferro/farm-brand-mark';
 import { useNotice } from '@/ui/overlay/notice';
 import { Hide } from '@/ui/portrait/animal-portrait';
+import { BurntBrand } from '@/ui/portrait/burnt-brand';
 import { radius, space } from '@/ui/theme/scale';
 import { themedStyles } from '@/ui/theme/theme';
 
 import { BrandCanvas } from './brand-canvas';
 
-const BURN_MARK = '#1C120D';
 const PREVIEW_HIDE = { id: 'couro-do-ferro', breed: 'jersey' } as const;
 const PREVIEW_FRAME = { width: 220, height: 80 };
 
@@ -81,9 +80,7 @@ export function BrandScreen() {
             <View style={styles.hide}>
               <Hide animal={PREVIEW_HIDE} {...PREVIEW_FRAME} />
             </View>
-            <View style={styles.burn}>
-              <FarmBrandMark brand={fitToFrame(brand)} size={92} color={BURN_MARK} />
-            </View>
+            <BurntBrand animal={PREVIEW_HIDE} brand={fitToFrame(brand)} />
           </View>
         </View>
       </View>
@@ -104,5 +101,4 @@ const useStyles = themedStyles(() => ({
     overflow: 'hidden',
   },
   hide: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 },
-  burn: { opacity: 0.82, transform: [{ rotate: '-7deg' }] },
 }));

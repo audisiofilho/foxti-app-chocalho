@@ -20,7 +20,7 @@ export const test = base.extend<{ page: Page }>({
       );
       if (!isLocal) problems.push(`pedido de fora: ${request.url()}`);
     });
-    await page.clock.setFixedTime(MILKING_TIME);
+    await page.clock.install({ time: MILKING_TIME });
     await use(page);
     expect(problems).toEqual([]);
   },

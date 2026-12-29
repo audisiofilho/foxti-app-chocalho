@@ -9,14 +9,13 @@ import { animalLabel } from '@/texts/herd-words';
 import { EarTag } from '@/ui/components/ear-tag';
 import { IconButton } from '@/ui/components/icon-button';
 import { useGoBack } from '@/ui/components/screen';
-import { FarmBrandMark } from '@/ui/ferro/farm-brand-mark';
 import { Hide } from '@/ui/portrait/animal-portrait';
+import { BurntBrand } from '@/ui/portrait/burnt-brand';
 import { CONTENT_MAX_WIDTH, radius, space } from '@/ui/theme/scale';
 import { themedStyles, useTheme } from '@/ui/theme/theme';
 
 const BANNER_HEIGHT = 196;
 const HIDE_FRAME = { width: 220, height: 110 };
-const BURN_MARK = '#1C120D';
 
 interface CowBannerProps {
   animal: Animal;
@@ -65,11 +64,7 @@ export function CowBanner({ animal, onEdit }: CowBannerProps) {
           <View style={styles.tag}>
             <EarTag tag={animal.tag} size="large" />
           </View>
-          {animal.photo === null && (
-            <View style={styles.brand}>
-              <FarmBrandMark brand={notebook.settings.brand} size={78} color={BURN_MARK} />
-            </View>
-          )}
+          {animal.photo === null && <BurntBrand animal={animal} brand={notebook.settings.brand} />}
         </View>
       </View>
     </View>
@@ -95,6 +90,4 @@ const useStyles = themedStyles(({ colors }) => ({
   },
   // O brinco fica pendurado na borda do couro, metade para fora.
   tag: { marginBottom: -26 },
-  // A marca é mais clara no meio do pelo do que no traço: queimada, não impressa.
-  brand: { marginBottom: space.l, opacity: 0.82, transform: [{ rotate: '-7deg' }] },
 }));

@@ -19,6 +19,7 @@ export function CowDates({ tasks }: { tasks: readonly Task[] }) {
     <View>
       {tasks.map((task) => {
         const isLate = task.dueOn < today;
+        const isOpen = !isLate && task.startsOn < today;
         return (
           <View key={task.id} style={styles.row}>
             <Text variant="strong" style={styles.name}>
@@ -26,10 +27,14 @@ export function CowDates({ tasks }: { tasks: readonly Task[] }) {
             </Text>
             <View style={styles.date}>
               <Text variant="strong" tone={isLate ? 'danger' : 'ink'}>
-                {capitalize(relativeDay(isLate ? task.dueOn : task.startsOn, today))}
+                {isOpen
+                  ? 'Agora'
+                  : capitalize(relativeDay(isLate ? task.dueOn : task.startsOn, today))}
               </Text>
               <Text variant="caption" tone="soft">
-                {dateWithin(isLate ? task.dueOn : task.startsOn, today)}
+                {isOpen
+                  ? `Até ${dateWithin(task.dueOn, today)}`
+                  : dateWithin(isLate ? task.dueOn : task.startsOn, today)}
               </Text>
             </View>
           </View>

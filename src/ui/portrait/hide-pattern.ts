@@ -7,6 +7,8 @@ import { createRandom } from '@/domain/repeatable-random';
 
 export interface HidePattern {
   base: string;
+  /** A cor mais clara do couro, onde a marca queimada aparece. */
+  lightest: string;
   patches: { path: string; color: string }[];
 }
 
@@ -43,8 +45,11 @@ const COATS: Readonly<Record<Breed, readonly Coat[]>> = {
   ],
 };
 
+const PLAIN_COAT: Coat = { base: '#A9714A', patch: '#A9714A', patchCount: 0, patchSize: 0 };
 const POINTS_PER_PATCH = 9;
 const HASH_FACTOR = 31;
+/** O contorno torto ainda cabe no quadro. */
+const BRAND_PATCH_RATIO = 0.34;
 
 /** Couro inventado para quem não tem foto: a mesma vaca tem sempre as mesmas manchas. */
 export function createHide(
@@ -55,15 +60,29 @@ export function createHide(
 ): HidePattern {
   const random = createRandom(hashOf(animalId));
   const coats = COATS[breed];
-  const coat = coats[Math.floor(random() * coats.length)] ?? coats[0];
-  if (coat === undefined) return { base: '#A9714A', patches: [] };
+  const coat = coats[Math.floor(random() * coats.length)] ?? PLAIN_COAT;
   const patchCount = Math.round(coat.patchCount * Math.max(1, width / height));
   const patches = Array.from({ length: patchCount }, () => {
     const center = { x: random() * width, y: random() * height };
     const size = coat.patchSize * height * (0.65 + random() * 0.7);
     return { path: pathOf(blobAround(center, size, random)), color: coat.patch };
   });
-  return { base: coat.base, patches };
+  return { base: coat.base, patches, lightest: lighterOf(coat.base, coat.patch) };
+}
+
+/** Mancha clara para o ferro ser queimado em cima, com o mesmo contorno torto das outras. */
+export function createBrandPatch(animalId: string, size: number): string {
+  const random = createRandom(hashOf(`${animalId}-marca`));
+  return pathOf(blobAround({ x: size / 2, y: size / 2 }, size * BRAND_PATCH_RATIO, random));
+}
+
+function lighterOf(first: string, second: string): string {
+  const brightness = (color: string) =>
+    [1, 3, 5].reduce(
+      (total, start) => total + Number.parseInt(color.slice(start, start + 2), 16),
+      0,
+    );
+  return brightness(first) >= brightness(second) ? first : second;
 }
 
 function blobAround(center: Point, size: number, random: () => number): Point[] {

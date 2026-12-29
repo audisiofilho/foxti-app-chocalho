@@ -81,7 +81,7 @@ export function CowStep(props: CowStepProps) {
       <View style={[styles.top, { paddingTop: insets.top }, isDiscard && styles.discard]}>
         <View style={styles.width}>
           {props.renderHeader(isDiscard)}
-          <View style={styles.cow}>
+          <View style={[styles.cow, isCompact && styles.compactCow]}>
             <Text
               headingLevel={1}
               numberOfLines={2}
@@ -100,7 +100,7 @@ export function CowStep(props: CowStepProps) {
             {isMissing ? 'Digite os litros ou toque em Pular.' : (restrictionHint ?? hint)}
           </Text>
         </View>
-        <View style={[styles.width, styles.value]}>
+        <View style={[styles.width, styles.value, isCompact && styles.compactValue]}>
           <View style={styles.measure} aria-live="polite">
             <Text
               maxFontSizeMultiplier={1}
@@ -175,18 +175,16 @@ const useStyles = themedStyles(({ colors }) => ({
     marginTop: space.l,
     paddingHorizontal: space.xl,
   },
+  compactCow: { marginTop: space.s },
   name: { flex: 1, fontFamily: fonts.bold },
   hint: { paddingHorizontal: space.xl },
   value: {
     flex: 1,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
     alignItems: 'center',
-    alignContent: 'space-evenly',
-    justifyContent: 'center',
-    columnGap: space.l,
+    justifyContent: 'space-evenly',
     paddingHorizontal: space.m,
   },
+  compactValue: { flexDirection: 'row', justifyContent: 'center', gap: space.l },
   measure: { flexDirection: 'row', alignItems: 'baseline', gap: space.m },
   liters: { fontFamily: fonts.bold },
   ghost: { color: colors.outline },

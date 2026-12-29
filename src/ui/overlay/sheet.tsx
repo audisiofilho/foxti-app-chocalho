@@ -5,6 +5,7 @@ import type { ComponentRef, ReactNode } from 'react';
 import { Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { moveFocusTo } from '@/platform/move-focus';
 import { useDismissKey } from '@/platform/use-dismiss-key';
 import { useReducedMotion } from '@/platform/use-reduced-motion';
 
@@ -39,7 +40,7 @@ function SheetPanel({ title, onClose, children }: SheetProps) {
   const panel = useRef<ComponentRef<typeof View>>(null);
   useDismissKey(onClose);
   useEffect(() => {
-    if (Platform.OS === 'web') panel.current?.focus();
+    moveFocusTo(panel.current);
   }, []);
   return (
     <View style={styles.cover}>
