@@ -169,6 +169,7 @@ function boosters({ history }: TaskContext): Task[] {
           taskFor(history, 'booster', event.id, {
             startsOn: event.nextDoseOn,
             dueOn: event.nextDoseOn,
+            vaccine: event.name,
           }),
         ],
   );
@@ -197,18 +198,20 @@ interface TaskWindow {
   startsOn: CivilDate;
   dueOn: CivilDate;
   expires?: boolean;
+  vaccine?: string | null;
 }
 
 function taskFor(
   { animal }: AnimalHistory,
   kind: TaskKind,
   origin: string,
-  { startsOn, dueOn, expires = false }: TaskWindow,
+  { startsOn, dueOn, expires = false, vaccine = null }: TaskWindow,
 ): Task {
   return {
     id: `${kind}:${animal.id}:${origin}`,
     kind,
     animalId: animal.id,
+    vaccine,
     startsOn,
     dueOn,
     expires,

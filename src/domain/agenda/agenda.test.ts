@@ -187,6 +187,16 @@ describe('avisos das crias e das vacinas', () => {
   });
 });
 
+describe('ordem dos avisos de hoje', () => {
+  it('põe a inseminação na frente do que pode esperar', () => {
+    const calf = buildHistory([], buildAnimal({ id: 'garoa', bornOn: day('2025-10-01') }));
+    const inHeat = buildHistory([calved, buildEvent('heat', '2026-02-10')]);
+    const tasks = planTasks([calf, inHeat], [], day('2026-02-10'), USUAL_HERD_RULES);
+    const { today } = organizeAgenda(tasks, day('2026-02-10'));
+    expect(today.map(({ kind }) => kind)).toEqual(['breed', 'brucellosisVaccine']);
+  });
+});
+
 describe('decisões do produtor', () => {
   const history = buildHistory(pregnant);
   const dryOffId = findTask(tasksOn(history, '2026-10-12'), 'dryOff')?.id ?? '';

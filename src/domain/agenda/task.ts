@@ -3,6 +3,7 @@
 import type { CivilDate } from '../civil-date';
 import type { HerdEventType } from '../herd/herd-event';
 
+/** Do mais urgente ao que pode esperar. */
 export const TASK_KINDS = [
   'calving',
   'breed',
@@ -25,6 +26,8 @@ export interface Task {
   id: string;
   kind: TaskKind;
   animalId: string;
+  /** Nome da vacina, quando o aviso é de repetir uma. */
+  vaccine: string | null;
   startsOn: CivilDate;
   /** Último dia antes de contar como atrasado. */
   dueOn: CivilDate;

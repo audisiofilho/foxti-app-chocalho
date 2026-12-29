@@ -35,7 +35,9 @@ export function organizeAgenda(tasks: readonly Task[], today: CivilDate): Agenda
   const lastUpcomingDay = addDays(today, UPCOMING_DAYS);
   return {
     overdue: tasks.filter((task) => isPendingOn(task, today) && task.dueOn < today),
-    today: tasks.filter((task) => isPendingOn(task, today) && task.dueOn >= today),
+    today: tasks
+      .filter((task) => isPendingOn(task, today) && task.dueOn >= today)
+      .sort(compareUrgency),
     upcoming: tasks.filter((task) => task.startsOn > today && task.startsOn <= lastUpcomingDay),
   };
 }
@@ -67,5 +69,10 @@ function applyDecision(task: Task, decision: TaskDecision | undefined): Task[] {
 
 function compareTasks(first: Task, second: Task): number {
   if (first.startsOn !== second.startsOn) return first.startsOn < second.startsOn ? -1 : 1;
+  return compareUrgency(first, second);
+}
+
+/** Parto e inseminação não esperam. Vacina e desmama, sim. */
+function compareUrgency(first: Task, second: Task): number {
   return TASK_KINDS.indexOf(first.kind) - TASK_KINDS.indexOf(second.kind);
 }

@@ -9,7 +9,7 @@ import { DECILITERS_PER_LITER } from '@/domain/milk/liters-entry';
 import { milkRestrictionOn } from '@/domain/milk/milk-restriction';
 import type { MilkDestination, MilkYield, Milking, Turn } from '@/domain/milk/milking';
 
-import { createRandom } from './random';
+import { createRandom } from '@/domain/repeatable-random';
 import { SAMPLE_COWS } from './sample-cows';
 
 const PEAK_LITERS = new Map(

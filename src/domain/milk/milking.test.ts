@@ -8,6 +8,7 @@ import { addDays } from '../civil-date';
 import type { AnimalHistory } from '../herd/animal-history';
 import type { HerdEvent } from '../herd/herd-event';
 import { USUAL_HERD_RULES } from '../herd/herd-rules';
+import { lastYieldBefore } from './last-yield';
 import { findMilkDrops } from './milk-drop';
 import {
   nextPending,
@@ -85,6 +86,18 @@ describe('andamento da ordenha', () => {
     const milking = milkingOf('2026-06-10', tankYield('a', 100), tankYield('b', 90));
     const corrected = recordYield(milking, tankYield('a', 110));
     expect(corrected.yields).toEqual([tankYield('a', 110), tankYield('b', 90)]);
+  });
+
+  it('mostra o último leite da vaca no mesmo horário', () => {
+    const history = [
+      milkingOf('2026-06-08', tankYield('a', 118)),
+      { ...milkingOf('2026-06-09', tankYield('a', 80)), turn: 'afternoon' as const },
+      milkingOf('2026-06-09', tankYield('b', 90)),
+      milkingOf('2026-06-10', tankYield('a', 125)),
+    ];
+    const now = startMilking(today, 'morning');
+    expect(lastYieldBefore(now, history, 'a')).toEqual({ date: '2026-06-08', deciliters: 118 });
+    expect(lastYieldBefore(now, history, 'c')).toBeNull();
   });
 
   it('conta a pulada como resolvida e deixa voltar nela', () => {

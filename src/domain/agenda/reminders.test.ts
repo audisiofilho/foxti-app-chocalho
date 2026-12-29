@@ -13,6 +13,7 @@ const task = (kind: Task['kind'], startsOn: string, dueOn: string, expires = fal
   id: `${kind}:${startsOn}`,
   kind,
   animalId: 'mimosa',
+  vaccine: null,
   startsOn: day(startsOn),
   dueOn: day(dueOn),
   expires,
