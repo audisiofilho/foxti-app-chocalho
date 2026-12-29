@@ -44,7 +44,7 @@ export function TodayHeader({ count }: { count: number }) {
           <SwingingBell size={BELL_SIZE} count={count} />
           <View style={styles.texts}>
             <Text variant="title" tone="onBrand" headingLevel={1}>
-              {headlineFor(count)}
+              {count === 0 ? 'Tudo em dia' : 'para fazer'}
             </Text>
             <Text variant="strong" tone="onBrand">
               {weekdayAndDate(today)}
@@ -54,11 +54,6 @@ export function TodayHeader({ count }: { count: number }) {
       </View>
     </View>
   );
-}
-
-function headlineFor(count: number): string {
-  if (count === 0) return 'Tudo em dia';
-  return count === 1 ? 'coisa para fazer' : 'coisas para fazer';
 }
 
 const useStyles = themedStyles(({ colors }) => ({

@@ -44,7 +44,7 @@ export const RESOLVE_LABELS: Readonly<Record<TaskKind, string>> = {
 /** Para aviso que não se adia: ou aconteceu, ou passou. Os outros mostram "Adiar". */
 export const DISMISS_LABELS: Readonly<Partial<Record<TaskKind, string>>> = {
   watchHeat: 'Não deu cio',
-  breed: 'Esperar o próximo cio',
+  breed: 'Deixar passar',
 };
 
 /** Confirmação depois do toque no botão. No cio, já diz a hora de inseminar. */

@@ -1,46 +1,49 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { countOf } from '@/texts/quantities';
 import { OptionGroup } from '@/ui/components/option-group';
-import { Stepper } from '@/ui/components/stepper';
 import { Text } from '@/ui/components/text';
+import { TextField } from '@/ui/components/text-field';
 import { space } from '@/ui/theme/scale';
 
-const FIRST_GUESS_DAYS = 3;
-const LONGEST_WITHDRAWAL_DAYS = 90;
-
 interface WithdrawalFieldProps {
+  /** Nulo enquanto o produtor não informa. */
   value: number | null;
-  onChange: (days: number) => void;
+  onChange: (days: number | null) => void;
 }
 
-/** Quem informa é o produtor, com a bula na mão. O aplicativo não sugere número. */
+/** Quem informa é o produtor, com a bula na mão. O campo começa vazio para não parecer sugestão. */
 export function WithdrawalField({ value, onChange }: WithdrawalFieldProps) {
-  const hasWithdrawal = value === null ? null : value > 0;
+  const [hasWithdrawal, setHasWithdrawal] = useState<boolean | null>(
+    value === null ? null : value > 0,
+  );
   return (
     <View style={styles.field}>
       <OptionGroup
         label="O leite tem carência?"
         value={hasWithdrawal}
         onChange={(isYes) => {
-          onChange(isYes ? FIRST_GUESS_DAYS : 0);
+          setHasWithdrawal(isYes);
+          onChange(isYes ? null : 0);
         }}
         options={[
           { value: true, label: 'Tem' },
           { value: false, label: 'Não tem' },
         ]}
       />
-      {hasWithdrawal && value !== null && (
-        <Stepper
+      {hasWithdrawal === true && (
+        <TextField
           label="Quantos dias?"
-          hint="Copie da bula. Conte da última aplicação."
-          value={value}
-          onChange={onChange}
-          minimum={1}
-          maximum={LONGEST_WITHDRAWAL_DAYS}
-          format={(days) => countOf(days, 'dia', 'dias')}
+          hint="Copie da bula e conte da última aplicação."
+          value={value ? String(value) : ''}
+          onChangeText={(typed) => {
+            const days = Number(typed.replace(/\D/g, ''));
+            onChange(days > 0 ? days : null);
+          }}
+          inputMode="numeric"
+          maxLength={2}
         />
       )}
       {hasWithdrawal === null && (

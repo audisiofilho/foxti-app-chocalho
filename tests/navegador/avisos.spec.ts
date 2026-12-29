@@ -37,6 +37,17 @@ test('anota o parto, cadastra a cria e a mãe entra na ordenha', async ({ page }
   await expect(page.getByText('Não misture no tanque')).toBeVisible();
 });
 
+test('não sugere carência: sem o número da bula, não anota o remédio', async ({ page }) => {
+  await openSample(page, './registrar?acontecimento=tomou-remedio&animal=mimosa');
+  await page.getByRole('radio', { name: 'Tem', exact: true }).click();
+  await expect(page.getByLabel('Quantos dias?')).toHaveValue('');
+  await page.getByRole('button', { name: 'Registrar', exact: true }).click();
+  await expect(page.getByText('Diga os dias de carência.')).toBeVisible();
+  await page.getByLabel('Quantos dias?').fill('4');
+  await page.getByRole('button', { name: 'Registrar', exact: true }).click();
+  await expect(page.getByText('Tomou remédio: Mimosa.')).toBeVisible();
+});
+
 test('corrigir a data da cobertura refaz os avisos', async ({ page }) => {
   await openSample(page, './vaca?id=mimosa');
   await expect(page.getByText('19 de setembro', { exact: true })).toBeVisible();
