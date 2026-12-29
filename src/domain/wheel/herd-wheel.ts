@@ -46,7 +46,7 @@ const MONTHS_ON_WHEEL = 12;
 const MIDDLE_OF_MONTH_OFFSET = 14;
 const USUAL_LACTATION_DAYS = 305;
 /** Abaixo disso, em relação a hoje, o mês conta como falta de leite. */
-const SHORTAGE_RATIO = 0.7;
+const SHORTAGE_RATIO = 0.75;
 
 export function buildHerdWheel(
   histories: readonly AnimalHistory[],
@@ -124,7 +124,9 @@ function willBeMilking(
   if (date <= today) return isMilking(cycle);
   const { milkingSince, reproduction } = cycle;
   if (reproduction.kind !== 'open') {
-    if (date >= reproduction.calvingOn) return true;
+    if (date >= reproduction.calvingOn) {
+      return date < addDays(reproduction.calvingOn, USUAL_LACTATION_DAYS);
+    }
     return milkingSince !== null && date < addDays(reproduction.calvingOn, -rules.dryPeriodDays);
   }
   return milkingSince !== null && date < addDays(milkingSince, USUAL_LACTATION_DAYS);

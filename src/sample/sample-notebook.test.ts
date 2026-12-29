@@ -9,6 +9,7 @@ import { historiesOf } from '@/domain/herd/animal-history';
 import { USUAL_HERD_RULES } from '@/domain/herd/herd-rules';
 import { findMilkDrops } from '@/domain/milk/milk-drop';
 import { queueForMilking } from '@/domain/milk/milking';
+import { buildHerdWheel } from '@/domain/wheel/herd-wheel';
 import { findRegistrationIssue } from '@/domain/registration/registration-issue';
 import { day } from '@/testing/herd-builders';
 
@@ -52,6 +53,11 @@ describe('rebanho de exemplo', () => {
       expect(new Set(agenda.today.map(({ kind }) => kind)).size).toBeGreaterThanOrEqual(5);
       expect(agenda.upcoming.length).toBeGreaterThan(0);
     }
+  });
+
+  it('mostra na roda que as vazias de hoje vão fazer falta', () => {
+    const { milkingToday, shortage } = buildHerdWheel(activeHistories, today, USUAL_HERD_RULES);
+    expect(shortage?.milkingCount).toBeLessThan(milkingToday);
   });
 
   it('para no meio da ordenha, com uma queda de leite para mostrar no fim', () => {

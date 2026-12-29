@@ -1,7 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { monthOf } from '../civil-date';
-import type { CivilDate, CivilMonth } from '../civil-date';
+import type { CivilDate } from '../civil-date';
 import { DECILITERS_PER_LITER } from '../milk/liters-entry';
 import { totalOf } from '../milk/milking';
 import type { Milking } from '../milk/milking';
@@ -24,6 +23,11 @@ export interface AnimalDay {
   deciliters: number;
 }
 
+export interface Period {
+  from: CivilDate;
+  to: CivilDate;
+}
+
 /** Preço combinado com o laticínio. Vale do dia informado até o próximo preço. */
 export interface MilkPrice {
   since: CivilDate;
@@ -40,9 +44,11 @@ export function dailyMilk(milkings: readonly Milking[], days: readonly CivilDate
   });
 }
 
-/** Leite do dia dividido pelas vacas ordenhadas. Nulo em dia sem ordenha. */
-export function averagePerCow({ tank, discard, milkedCount }: DailyMilk): number | null {
-  return milkedCount === 0 ? null : Math.round((tank + discard) / milkedCount);
+/** Leite de cada vaca por dia, na média do período. Nulo se nenhuma foi ordenhada. */
+export function averagePerCow(days: readonly DailyMilk[]): number | null {
+  const cowDays = days.reduce((total, { milkedCount }) => total + milkedCount, 0);
+  const produced = days.reduce((total, { discard, tank }) => total + tank + discard, 0);
+  return cowDays === 0 ? null : Math.round(produced / cowDays);
 }
 
 export function animalDays(milkings: readonly Milking[], animalId: string): AnimalDay[] {
@@ -68,14 +74,14 @@ export function rankCows(milkings: readonly Milking[]): AnimalAverage[] {
     .sort((first, second) => second.decilitersPerDay - first.decilitersPerDay);
 }
 
-/** Renda do leite entregue no mês, em centavos. Descarte não entra. */
-export function milkIncomeOf(
-  month: CivilMonth,
+/** Renda do leite entregue entre os dois dias, em centavos. Descarte não entra. */
+export function milkIncomeBetween(
+  { from, to }: Period,
   milkings: readonly Milking[],
   prices: readonly MilkPrice[],
 ): number {
   const income = milkings
-    .filter(({ date }) => monthOf(date) === month)
+    .filter(({ date }) => date >= from && date <= to)
     .reduce((total, milking) => {
       const liters = totalOf(milking, 'tank') / DECILITERS_PER_LITER;
       return total + liters * priceOn(milking.date, prices);

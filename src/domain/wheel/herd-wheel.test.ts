@@ -74,6 +74,14 @@ describe('roda do rebanho', () => {
     expect(countIn(wheel, '2026-11')).toBe(1);
   });
 
+  it('não conta com a mesma lactação para sempre: quem parir também vai secar', () => {
+    const due = cow('perto', buildEvent('mating', '2025-09-05'));
+    const wheel = wheelOf(due);
+    expect(countIn(wheel, '2026-07')).toBe(1);
+    expect(countIn(wheel, '2027-04')).toBe(1);
+    expect(countIn(wheel, '2027-05')).toBe(0);
+  });
+
   it('avisa o primeiro mês em que o leite vai faltar', () => {
     const open = cow('vazia', buildEvent('calving', '2026-05-01'));
     const { milkingToday, shortage } = wheelOf(pregnantCow('a'), pregnantCow('b'), open);

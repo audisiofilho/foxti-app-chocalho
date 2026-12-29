@@ -4,13 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 import { day } from '@/testing/herd-builders';
 
-import { monthOf } from '../civil-date';
 import type { Milking, MilkYield } from '../milk/milking';
 import {
   animalDays,
   averagePerCow,
   dailyMilk,
-  milkIncomeOf,
+  milkIncomeBetween,
   priceOn,
   rankCows,
   withPrice,
@@ -54,9 +53,10 @@ describe('leite por dia', () => {
   });
 
   it('calcula a média por vaca com o leite todo, inclusive o descartado', () => {
-    const [first, empty] = dailyMilk(milkings, [day('2026-06-01'), day('2026-06-03')]);
-    expect(first && averagePerCow(first)).toBe(160);
-    expect(empty && averagePerCow(empty)).toBeNull();
+    const days = dailyMilk(milkings, [day('2026-06-01'), day('2026-06-02'), day('2026-06-03')]);
+    expect(averagePerCow(days.slice(0, 1))).toBe(160);
+    expect(averagePerCow(days)).toBe(140);
+    expect(averagePerCow(days.slice(2))).toBeNull();
   });
 
   it('junta a manhã e a tarde de cada vaca', () => {
@@ -81,8 +81,11 @@ describe('renda do leite', () => {
   ];
 
   it('paga só o leite do tanque, pelo preço de cada dia', () => {
-    expect(milkIncomeOf(monthOf(day('2026-06-10')), milkings, prices)).toBe(28 * 200 + 10 * 250);
-    expect(milkIncomeOf(monthOf(day('2026-07-01')), milkings, prices)).toBe(0);
+    const incomeOf = (from: string, to: string) =>
+      milkIncomeBetween({ from: day(from), to: day(to) }, milkings, prices);
+    expect(incomeOf('2026-06-01', '2026-06-30')).toBe(28 * 200 + 10 * 250);
+    expect(incomeOf('2026-06-02', '2026-06-02')).toBe(10 * 250);
+    expect(incomeOf('2026-07-01', '2026-07-31')).toBe(0);
   });
 
   it('usa o preço mais antigo para os dias de antes dele', () => {

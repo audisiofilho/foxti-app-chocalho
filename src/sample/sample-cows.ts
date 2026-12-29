@@ -126,9 +126,9 @@ export const SAMPLE_COWS: readonly SampleCow[] = [
     ageInDays: 2720,
     peakLiters: 20.5,
     calvings: [
-      { daysAgo: 900, calf: female },
-      { daysAgo: 497, calf: male },
-      { daysAgo: 96, calf: female },
+      { daysAgo: 1009, calf: female },
+      { daysAgo: 606, calf: male },
+      { daysAgo: 205, calf: female },
     ],
     heats: [{ daysAgo: 1, period: 'afternoon' }],
   },
@@ -191,9 +191,9 @@ export const SAMPLE_COWS: readonly SampleCow[] = [
     ageInDays: 2510,
     peakLiters: 25,
     calvings: [
-      { daysAgo: 880, calf: female },
-      { daysAgo: 452, calf: male },
-      { daysAgo: 121, calf: male },
+      { daysAgo: 990, calf: female },
+      { daysAgo: 562, calf: male },
+      { daysAgo: 231, calf: male },
     ],
     heats: [
       { daysAgo: 59, period: 'morning' },

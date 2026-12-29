@@ -143,7 +143,7 @@ export function ChartFrame<Item extends ChartItem>({
 
 const useStyles = themedStyles(({ colors }) => ({
   frame: { gap: space.s },
-  body: { flexDirection: 'row' },
+  body: { flexDirection: 'row', marginTop: space.s },
   axis: { width: AXIS_WIDTH },
   tick: { position: 'absolute', left: 0 },
   plot: { flex: 1 },
