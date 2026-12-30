@@ -83,11 +83,13 @@
           "android": {
             "buildArchs": ["arm64-v8a", "armeabi-v7a"],
             "enableMinifyInReleaseBuilds": true,
-            "enableShrinkResourcesInReleaseBuilds": true
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "useLegacyPackaging": true
           }
         }
       ],
-      "./plugins/internet-no-desenvolvimento.js"
+      "./plugins/internet-no-desenvolvimento.js",
+      "./plugins/som-no-instalador.js"
     ],
     "experiments": {
       "baseUrl": "/foxti-app-chocalho",
